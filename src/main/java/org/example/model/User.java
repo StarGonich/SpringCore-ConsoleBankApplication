@@ -1,16 +1,31 @@
 package org.example.model;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "users")
 public class User {
-    private final Long id;
-    private final String login;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "login", unique = true)
+    private String login;
+
+    @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
     private final List<Account> accountList = new ArrayList<>();
 
-    public User(Long id, String login) {
-        this.id = id;
+    public User(String login) {
         this.login = login;
+    }
+
+    public User() {}
+
+    public Long getId() {
+        return id;
     }
 
     @Override
@@ -21,7 +36,6 @@ public class User {
                 ", accountList=" + accountList +
                 '}';
     }
-
 
     public List<Account> getAccountList() {
         return accountList;

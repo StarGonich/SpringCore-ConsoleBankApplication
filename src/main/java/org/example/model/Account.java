@@ -1,29 +1,40 @@
 package org.example.model;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "accounts")
 public class Account {
-    private final Long id;
-    private final Long userId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     private BigDecimal amount;
 
-    public Account(Long id, Long userId, BigDecimal amount) {
-        this.id = id;
-        this.userId = userId;
+    public Account(User user, BigDecimal amount) {
+        this.user = user;
         this.amount = amount;
     }
+
+    public Account() {}
 
     @Override
     public String toString() {
         return "Account{" +
                 "id=" + id +
-                ", userId=" + userId +
+                ", userId=" + user.getId() +
                 ", amount=" + amount +
                 '}';
     }
 
-    public Long getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
     public BigDecimal getAmount() {
